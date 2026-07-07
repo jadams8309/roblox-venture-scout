@@ -1,0 +1,60 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AuditReport {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  gameIdea String @db.Text
+  pinned   Boolean @default(false)
+  favorited Boolean @default(false)
+  archived  Boolean @default(false)
+  tags     String[] @default([])
+
+  // Verdict
+  verdictDecision   String
+  verdictConfidence Int
+  verdictReasoning  String @db.Text
+
+  // Executive Summary
+  executiveSummary String @db.Text
+
+  // Scores
+  originalityScore Int
+  viralOverallScore Int
+  retentionDay1    Int
+  retentionDay7    Int
+  retentionDay30   Int
+  monetizationStrength String
+
+  // Full JSON blobs for complex nested data
+  originalityData     Json
+  marketSaturationData Json
+  viralVelocityData   Json
+  retentionData       Json
+  monetizationData    Json
+  playerPsychologyData Json
+  coreGameplayLoopData Json
+  roastData           Json
+  pivotData           Json
+  mvpPlanData         Json
+  gddData             Json
+  architectureData    Json
+  monetizationPlannerData Json
+  assetGeneratorData  Json
+  luaPlanningData     Json
+  taskGeneratorData   Json
+  originalityScannerData Json
+
+  @@map("audit_reports")
+}
